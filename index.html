@@ -1,0 +1,264 @@
+<!DOCTYPE html><html lang="ru"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ХИМОИНФОРМАТИК — Профессия будущего</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800&family=Montserrat:wght@300;400;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#03050a;--card:rgba(10,16,28,.84);--t:#eef6ff;--m:#8aa0b8;--cy:#00e5ff;--vi:#8b5cf6;--gr:#2dd4bf;--b:rgba(0,229,255,.22)}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--t);font-family:Montserrat,sans-serif;overflow-x:hidden;line-height:1.55;
+background-image:radial-gradient(circle at 50% 8%,rgba(0,229,255,.16),transparent 42%),radial-gradient(circle at 12% 65%,rgba(139,92,246,.14),transparent 45%)}
+#bar{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--cy),var(--vi),var(--gr));z-index:999;box-shadow:0 0 14px var(--cy)}
+#bgc{position:fixed;inset:0;z-index:1;pointer-events:none}
+.wrap{position:relative;z-index:2;max-width:660px;margin:auto;padding-bottom:64px}
+header{position:sticky;top:0;z-index:100;display:flex;justify-content:space-between;align-items:center;padding:12px 16px;background:rgba(3,5,10,.86);backdrop-filter:blur(12px);border-bottom:1px solid var(--b)}
+.logo{font-family:Orbitron,serif;color:#fff;letter-spacing:.14em;font-size:13px;text-shadow:0 0 12px var(--cy)}
+.hero{position:relative;padding:16px 14px 18px;text-align:center;overflow:hidden}
+.rays{position:absolute;inset:-45%;background:conic-gradient(from 0deg,transparent 0deg,rgba(0,229,255,.09) 14deg,transparent 28deg,transparent 55deg,rgba(139,92,246,.09) 70deg,transparent 85deg);animation:spin 34s linear infinite;pointer-events:none}
+@keyframes spin{to{transform:rotate(360deg)}}
+.kicker{font-size:10px;letter-spacing:.26em;color:var(--cy);text-transform:uppercase;margin-bottom:6px;position:relative}
+h1{font-family:Orbitron,serif;font-size:clamp(22px,6.8vw,34px);line-height:1.12;background:linear-gradient(180deg,#fff 15%,var(--cy) 60%,var(--vi) 95%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 18px rgba(0,229,255,.3));position:relative}
+.sub{font-size:12.5px;color:var(--m);margin-top:8px;position:relative;padding:0 8px}
+.stage{position:relative;width:100%;height:350px;max-width:440px;margin:12px auto 6px;border-radius:22px;overflow:hidden;border:1px solid var(--b);background:radial-gradient(circle at 50% 45%,rgba(0,229,255,.14),#040710 70%);box-shadow:0 0 42px rgba(0,229,255,.15),inset 0 0 36px #000;touch-action:none;cursor:grab}
+.stage:active{cursor:grabbing}
+.stage canvas{width:100%;height:100%;display:block}
+.mols{display:flex;gap:6px;overflow-x:auto;padding:4px 14px 8px;max-width:560px;margin:auto;scrollbar-width:none}
+.mols::-webkit-scrollbar{display:none}
+.mol-btn{flex:0 0 auto;padding:7px 12px;border-radius:99px;border:1px solid var(--b);background:var(--card);color:var(--m);font:600 11.5px Montserrat;cursor:pointer;transition:.2s}
+.mol-btn.on{background:rgba(0,229,255,.16);border-color:var(--cy);color:#fff;box-shadow:0 0 14px rgba(0,229,255,.25)}
+.mol-info{margin:0 14px;padding:12px 14px;border-radius:16px;background:var(--card);border:1px solid var(--b);font-size:12px;text-align:left}
+.mol-info b{color:var(--cy);font-family:Orbitron,serif;font-size:13px}
+.smiles{font-family:'JetBrains Mono',monospace;color:var(--gr);font-size:11.5px;word-break:break-all;margin-top:4px;display:block}
+.reveal{opacity:0;transform:translateY(24px);transition:all .8s cubic-bezier(.2,.8,.2,1)}
+.reveal.in{opacity:1;transform:none}
+h2{font-family:Orbitron,serif;font-size:19px;color:#fff;text-align:center;margin:28px 14px 12px;letter-spacing:.05em;text-shadow:0 0 12px rgba(0,229,255,.35)}
+.box{margin:0 14px 12px;padding:14px;border-radius:16px;background:var(--card);border:1px solid var(--b);backdrop-filter:blur(8px)}
+.stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;padding:0 14px}
+.stat{background:var(--card);border:1px solid var(--b);border-radius:16px;padding:12px 8px;text-align:center}
+.stat b{display:block;font-family:Orbitron,serif;font-size:20px;color:var(--cy);text-shadow:0 0 12px var(--cy)}
+.stat span{font-size:10.5px;color:var(--m);line-height:1.3;display:block;margin-top:4px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0 14px}
+.card{background:var(--card);border:1px solid var(--b);border-radius:16px;padding:13px;cursor:pointer;transition:.25s}
+.card:active{transform:scale(.97)}
+.card.open{grid-column:1/-1;border-color:var(--cy);box-shadow:0 0 22px rgba(0,229,255,.2)}
+.card h3{font-family:Orbitron,serif;font-size:13px;color:#fff;margin-bottom:4px}
+.card p{font-size:11px;color:var(--m)}
+.card .more{display:none;margin-top:8px;padding-top:8px;border-top:1px solid var(--b);font-size:12.5px;color:var(--t)}
+.card.open .more{display:block}
+.tl{padding:0 18px;position:relative}
+.tl::before{content:"";position:absolute;left:24px;top:8px;bottom:8px;width:2px;background:linear-gradient(180deg,var(--cy),var(--vi),transparent);box-shadow:0 0 10px var(--cy)}
+.ev{position:relative;padding:0 0 18px 28px}
+.ev::before{content:"";position:absolute;left:-4px;top:5px;width:12px;height:12px;border-radius:50%;background:var(--cy);box-shadow:0 0 12px var(--cy);border:2px solid #040710}
+.ev b{font-family:Orbitron,serif;color:#fff;font-size:13px;display:block}
+.ev span{font-size:12px;color:var(--m)}
+.step{display:flex;align-items:center;gap:10px;padding:7px 0;border-bottom:1px solid rgba(0,229,255,.1);font-size:12.5px}
+.step input{width:18px;height:18px;accent-color:var(--cy)}
+.prog{height:6px;border-radius:99px;background:#101929;overflow:hidden;margin-bottom:10px}
+.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--cy),var(--gr));transition:width .35s}
+footer{text-align:center;padding:26px 14px;font-size:11px;color:var(--m);border-top:1px solid var(--b)}
+</style></head><body>
+<canvas id="bgc"></canvas><div id="bar"></div>
+<div class="wrap">
+<header><div class="logo">⚛ CHEM.FUTURE</div><span style="font-size:10px;color:var(--m)">ХИМОИНФОРМАТИКА</span></header>
+<section class="hero"><div class="rays"></div>
+<div class="kicker">— Химия · Данные · Искусственный интеллект —</div>
+<h1>ХИМОИНФОРМАТИК</h1>
+<p class="sub">Профессия будущего: проектирует лекарства и новые материалы на компьютере ещё до лаборатории.</p>
+<div class="stage" id="stage"></div>
+</section>
+<div class="mols" id="mols">
+<button class="mol-btn on" data-m="caffeine">☕ Кофеин</button>
+<button class="mol-btn" data-m="aspirin">💊 Аспирин</button>
+<button class="mol-btn" data-m="dopamine">🧠 Дофамин</button>
+<button class="mol-btn" data-m="benzene">⬡ Бензол</button>
+<button class="mol-btn" data-m="water">💧 Вода</button>
+</div>
+<div class="mol-info" id="molInfo"></div>
+cat > index.html << 'EOF'
+<!DOCTYPE html><html lang="ru"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ХИМОИНФОРМАТИК — Профессия будущего</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800&family=Montserrat:wght@300;400;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#03050a;--card:rgba(10,16,28,.84);--t:#eef6ff;--m:#8aa0b8;--cy:#00e5ff;--vi:#8b5cf6;--gr:#2dd4bf;--b:rgba(0,229,255,.22)}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--t);font-family:Montserrat,sans-serif;overflow-x:hidden;line-height:1.55;
+background-image:radial-gradient(circle at 50% 8%,rgba(0,229,255,.16),transparent 42%),radial-gradient(circle at 12% 65%,rgba(139,92,246,.14),transparent 45%)}
+#bar{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--cy),var(--vi),var(--gr));z-index:999;box-shadow:0 0 14px var(--cy)}
+#bgc{position:fixed;inset:0;z-index:1;pointer-events:none}
+.wrap{position:relative;z-index:2;max-width:660px;margin:auto;padding-bottom:64px}
+header{position:sticky;top:0;z-index:100;display:flex;justify-content:space-between;align-items:center;padding:12px 16px;background:rgba(3,5,10,.86);backdrop-filter:blur(12px);border-bottom:1px solid var(--b)}
+.logo{font-family:Orbitron,serif;color:#fff;letter-spacing:.14em;font-size:13px;text-shadow:0 0 12px var(--cy)}
+.hero{position:relative;padding:16px 14px 18px;text-align:center;overflow:hidden}
+.rays{position:absolute;inset:-45%;background:conic-gradient(from 0deg,transparent 0deg,rgba(0,229,255,.09) 14deg,transparent 28deg,transparent 55deg,rgba(139,92,246,.09) 70deg,transparent 85deg);animation:spin 34s linear infinite;pointer-events:none}
+@keyframes spin{to{transform:rotate(360deg)}}
+.kicker{font-size:10px;letter-spacing:.26em;color:var(--cy);text-transform:uppercase;margin-bottom:6px;position:relative}
+h1{font-family:Orbitron,serif;font-size:clamp(22px,6.8vw,34px);line-height:1.12;background:linear-gradient(180deg,#fff 15%,var(--cy) 60%,var(--vi) 95%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 18px rgba(0,229,255,.3));position:relative}
+.sub{font-size:12.5px;color:var(--m);margin-top:8px;position:relative;padding:0 8px}
+.stage{position:relative;width:100%;height:350px;max-width:440px;margin:12px auto 6px;border-radius:22px;overflow:hidden;border:1px solid var(--b);background:radial-gradient(circle at 50% 45%,rgba(0,229,255,.14),#040710 70%);box-shadow:0 0 42px rgba(0,229,255,.15),inset 0 0 36px #000;touch-action:none;cursor:grab}
+.stage:active{cursor:grabbing}
+.stage canvas{width:100%;height:100%;display:block}
+.mols{display:flex;gap:6px;overflow-x:auto;padding:4px 14px 8px;max-width:560px;margin:auto;scrollbar-width:none}
+.mols::-webkit-scrollbar{display:none}
+.mol-btn{flex:0 0 auto;padding:7px 12px;border-radius:99px;border:1px solid var(--b);background:var(--card);color:var(--m);font:600 11.5px Montserrat;cursor:pointer;transition:.2s}
+.mol-btn.on{background:rgba(0,229,255,.16);border-color:var(--cy);color:#fff;box-shadow:0 0 14px rgba(0,229,255,.25)}
+.mol-info{margin:0 14px;padding:12px 14px;border-radius:16px;background:var(--card);border:1px solid var(--b);font-size:12px;text-align:left}
+.mol-info b{color:var(--cy);font-family:Orbitron,serif;font-size:13px}
+.smiles{font-family:'JetBrains Mono',monospace;color:var(--gr);font-size:11.5px;word-break:break-all;margin-top:4px;display:block}
+.reveal{opacity:0;transform:translateY(24px);transition:all .8s cubic-bezier(.2,.8,.2,1)}
+.reveal.in{opacity:1;transform:none}
+h2{font-family:Orbitron,serif;font-size:19px;color:#fff;text-align:center;margin:28px 14px 12px;letter-spacing:.05em;text-shadow:0 0 12px rgba(0,229,255,.35)}
+.box{margin:0 14px 12px;padding:14px;border-radius:16px;background:var(--card);border:1px solid var(--b);backdrop-filter:blur(8px)}
+.stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;padding:0 14px}
+.stat{background:var(--card);border:1px solid var(--b);border-radius:16px;padding:12px 8px;text-align:center}
+.stat b{display:block;font-family:Orbitron,serif;font-size:20px;color:var(--cy);text-shadow:0 0 12px var(--cy)}
+.stat span{font-size:10.5px;color:var(--m);line-height:1.3;display:block;margin-top:4px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0 14px}
+.card{background:var(--card);border:1px solid var(--b);border-radius:16px;padding:13px;cursor:pointer;transition:.25s}
+.card:active{transform:scale(.97)}
+.card.open{grid-column:1/-1;border-color:var(--cy);box-shadow:0 0 22px rgba(0,229,255,.2)}
+.card h3{font-family:Orbitron,serif;font-size:13px;color:#fff;margin-bottom:4px}
+.card p{font-size:11px;color:var(--m)}
+.card .more{display:none;margin-top:8px;padding-top:8px;border-top:1px solid var(--b);font-size:12.5px;color:var(--t)}
+.card.open .more{display:block}
+.tl{padding:0 18px;position:relative}
+.tl::before{content:"";position:absolute;left:24px;top:8px;bottom:8px;width:2px;background:linear-gradient(180deg,var(--cy),var(--vi),transparent);box-shadow:0 0 10px var(--cy)}
+.ev{position:relative;padding:0 0 18px 28px}
+.ev::before{content:"";position:absolute;left:-4px;top:5px;width:12px;height:12px;border-radius:50%;background:var(--cy);box-shadow:0 0 12px var(--cy);border:2px solid #040710}
+.ev b{font-family:Orbitron,serif;color:#fff;font-size:13px;display:block}
+.ev span{font-size:12px;color:var(--m)}
+.step{display:flex;align-items:center;gap:10px;padding:7px 0;border-bottom:1px solid rgba(0,229,255,.1);font-size:12.5px}
+.step input{width:18px;height:18px;accent-color:var(--cy)}
+.prog{height:6px;border-radius:99px;background:#101929;overflow:hidden;margin-bottom:10px}
+.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--cy),var(--gr));transition:width .35s}
+footer{text-align:center;padding:26px 14px;font-size:11px;color:var(--m);border-top:1px solid var(--b)}
+</style></head><body>
+<canvas id="bgc"></canvas><div id="bar"></div>
+<div class="wrap">
+<header><div class="logo">⚛ CHEM.FUTURE</div><span style="font-size:10px;color:var(--m)">ХИМОИНФОРМАТИКА</span></header>
+<section class="hero"><div class="rays"></div>
+<div class="kicker">— Химия · Данные · Искусственный интеллект —</div>
+<h1>ХИМОИНФОРМАТИК</h1>
+<p class="sub">Профессия будущего: проектирует лекарства и новые материалы на компьютере ещё до лаборатории.</p>
+<div class="stage" id="stage"></div>
+</section>
+<div class="mols" id="mols">
+<button class="mol-btn on" data-m="caffeine">☕ Кофеин</button>
+<button class="mol-btn" data-m="aspirin">💊 Аспирин</button>
+<button class="mol-btn" data-m="dopamine">🧠 Дофамин</button>
+<button class="mol-btn" data-m="benzene">⬡ Бензол</button>
+<button class="mol-btn" data-m="water">💧 Вода</button>
+</div>
+<div class="mol-info" id="molInfo"></div>
+<h2 class="reveal">Почему это профессия будущего</h2>
+<div class="stats reveal">
+<div class="stat"><b>×1000</b><span>быстрее поиск молекул через ИИ</span></div>
+<div class="stat"><b>10⁶⁰</b><span>возможных молекул-кандидатов</span></div>
+<div class="stat"><b>1–2 мес</b><span>вместо 10 лет до проверки идеи</span></div>
+</div>
+
+<h2 class="reveal">Кто такой химоинформатик</h2>
+<div class="box reveal" style="font-size:12.5px;color:var(--m)">
+Это учёный и программист в одном лице. Он переводит химию на язык данных: строит виртуальные модели молекул, обучает нейросети предсказывать свойства веществ и находит перспективные лекарства или материалы, не тратя годы на слепые эксперименты в пробирке.
+</div>
+
+<h2 class="reveal">Как рождается лекарство</h2>
+<div class="tl reveal">
+<div class="ev"><b>1. Цель в организме</b><span>Находим белок или вирус, на который нужно подействовать</span></div>
+<div class="ev"><b>2. Виртуальный скрининг</b><span>ИИ перебирает миллионы молекул в базе за часы</span></div>
+<div class="ev"><b>3. Предсказание свойств</b><span>Модель считает токсичность, растворимость и эффективность</span></div>
+<div class="ev"><b>4. Синтез в лаборатории</b><span>Химики создают лучшие 10–20 молекул реально</span></div>
+<div class="ev"><b>5. Новое лекарство</b><span>Клинические испытания и спасённые жизни</span></div>
+</div>
+
+<h2 class="reveal">Навыки и инструменты</h2>
+<div class="grid">
+<div class="card reveal" onclick="this.classList.toggle('open')"><h3>Python и данные</h3><p>Главный язык науки о данных</p><div class="more">Обработка таблиц, графиков, нейросети (PyTorch) и библиотеки для химии RDKit.</div></div>
+<div class="card reveal" onclick="this.classList.toggle('open')"><h3>SMILES и базы</h3><p>Запись молекул текстом</p><div class="more">Молекулу можно записать одной строкой, например кофеин: Cn1cnc2c1c(=O)n(C)c(=O)n2C.</div></div>
+<div class="card reveal" onclick="this.classList.toggle('open')"><h3>Квантовая химия</h3><p>Расчёт электронов и связей</p><div class="more">Понимание, как устроены химические связи и энергия молекул.</div></div>
+<div class="card reveal" onclick="this.classList.toggle('open')"><h3>ИИ и ML</h3><p>Предсказание свойств веществ</p><div class="more">Графовые нейросети (GNN) и языковые модели для генерации новых молекул.</div></div>
+</div>
+
+<h2 class="reveal">Где работать</h2>
+<div class="grid">
+<div class="card reveal"><h3>Фармацевтика</h3><p>Поиск лекарств от рака, вирусов, редких болезней</p></div>
+<div class="card reveal"><h3>Материалы будущего</h3><p>Аккумуляторы, лёгкие сплавы, солнечные панели</p></div>
+<div class="card reveal"><h3>Биотех и агро</h3><p>Новые удобрения, защита растений, белки</p></div>
+<div class="card reveal"><h3>Наука и IT</h3><p>Лаборатории, суперкомпьютеры, ИИ-стартапы</p></div>
+</div>
+
+<h2 class="reveal">Твой план старта (для школьника)</h2>
+<div class="box reveal">
+<div class="prog"><i id="pbar"></i></div>
+<div id="steps"></div>
+</div>
+<footer>⚛ ХИМОИНФОРМАТИК — ПРОФЕССИЯ БУДУЩЕГО ⚛<br>Химия + Код + Воображение = Новые лекарства</footer>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+const $=i=>document.getElementById(i);
+const MOL={
+caffeine:{name:"Кофеин",formula:"C₈H₁₀N₄O₂",smiles:"Cn1cnc2c1c(=O)n(C)c(=O)n2C",role:"Стимулятор ЦНС · классический пример хемоинформатики",atoms:[
+[0,0,0,"C"],[.7,.5,0,"N"],[1.4,0,0,"C"],[2.1,.5,0,"N"],[1.4,-.9,0,"C"],[.7,-.9,0,"C"],
+[-.7,.5,.2,"O"],[2.1,1.4,.2,"C"],[2.8,.5,.2,"O"],[.2,-1.6,.2,"C"],[-1.1,-.4,.2,"C"]
+],bonds:[[0,1],[1,2],[2,3],[2,4],[4,5],[5,0],[5,10],[0,6],[3,7],[3,8],[5,9]]},
+aspirin:{name:"Ацетилсалициловая кислота (Аспирин)",formula:"C₉H₈O₄",smiles:"CC(=O)Oc1ccccc1C(=O)O",role:"Противовоспалительное · синтез идёт в 3 шага",atoms:[
+[0,0,0,"C"],[.75,.43,0,"C"],[1.5,0,0,"C"],[1.5,-.86,0,"C"],[.75,-1.3,0,"C"],[0,-.86,0,"C"],
+[2.3,.45,.1,"O"],[2.3,1.2,.1,"C"],[-.75,-.43,.2,"O"],[3,1.8,.2,"O"],[-.75,-1.3,.2,"C"],[-1.5,-1.8,.2,"O"]
+],bonds:[[0,1],[1,2],[2,3],[3,4],[4,5],[5,0],[2,6],[6,7],[7,9],[5,8],[5,10],[10,11]]},
+dopamine:{name:"Дофамин",formula:"C₈H₁₁NO₂",smiles:"NCCc1ccc(O)c(O)c1",role:"Нейромедиатор мотивации и обучения",atoms:[
+[0,0,0,"C"],[.75,.43,0,"C"],[1.5,0,0,"C"],[2.25,.43,0,"C"],[3,0,0,"C"],[3,-.86,0,"C"],[2.25,-1.3,0,"C"],[1.5,-.86,0,"C"],
+[3.75,.43,.1,"O"],[3,-1.7,.1,"O"],[-.75,-.43,.2,"N"]
+],bonds:[[0,1],[1,2],[2,3],[3,4],[4,5],[5,6],[6,7],[7,2],[4,8],[5,9],[0,10]]},
+benzene:{name:"Бензол",formula:"C₆H₆",smiles:"c1ccccc1",role:"Основа ароматических соединений и полимеров",atoms:[
+[0,.9,0,"C"],[.78,.45,0,"C"],[.78,-.45,0,"C"],[0,-.9,0,"C"],[-.78,-.45,0,"C"],[-.78,.45,0,"C"],
+[0,1.65,.1,"H"],[1.43,.82,.1,"H"],[1.43,-.82,.1,"H"],[0,-1.65,.1,"H"],[-1.43,-.82,.1,"H"],[-1.43,.82,.1,"H"]
+],bonds:[[0,1],[1,2],[2,3],[3,4],[4,5],[5,0],[0,6],[1,7],[2,8],[3,9],[4,10],[5,11]]},
+water:{name:"Вода",formula:"H₂O",smiles:"O",role:"Универсальный растворитель и основа жизни",atoms:[
+[0,0,0,"O"],[.76,.58,0,"H"],[-.76,.58,0,"H"]
+],bonds:[[0,1],[0,2]]}
+};
+const COL={C:0x2bd9ff,N:0x8b5cf6,O:0xff5e7d,H:0xf4f8ff};
+const st=$('stage'),scene=new THREE.Scene();
+const cam=new THREE.PerspectiveCamera(38,1,.1,50);cam.position.set(0,0,6.2);
+const ren=new THREE.WebGLRenderer({antialias:true,alpha:true});ren.setPixelRatio(Math.min(devicePixelRatio,1.8));st.appendChild(ren.domElement);
+const rt=new THREE.WebGLCubeRenderTarget(256,{generateMipmaps:true,minFilter:THREE.LinearMipmapLinearFilter});
+const cc=new THREE.CubeCamera(.1,20,rt),es=new THREE.Scene();es.background=new THREE.Color(0x03050a);
+[[0,6,0,0xffffff,5],[-5,1,2,0x00e5ff,2],[5,2,-2,0x8b5cf6,2]].forEach(([x,y,z,c,i])=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(12,12),new THREE.MeshBasicMaterial({color:c}));m.position.set(x,y,z);m.lookAt(0,0,0);es.add(m)});
+cc.update(ren,es);scene.environment=rt.texture;
+scene.add(new THREE.AmbientLight(0x9bb8ff,.8));
+const dl=new THREE.DirectionalLight(0xffffff,2.4);dl.position.set(3,5,4);scene.add(dl);
+const pl1=new THREE.PointLight(0x00e5ff,2.5,12);pl1.position.set(-3,-1,3);scene.add(pl1);
+const pl2=new THREE.PointLight(0x8b5cf6,2.5,12);pl2.position.set(3,2,-2);scene.add(pl2);
+const root=new THREE.Group();scene.add(root);let curMol=null,curRotY=0,dragging=false,lx=0,vel=0,t0=0;
+function buildMol(key){if(curMol)root.remove(curMol);const g=new THREE.Group();curMol=g;root.add(g);const d=MOL[key];
+const pos=d.atoms.map(a=>new THREE.Vector3(a[0]-.8,a[1]-.2,a[2]));
+const sGeo=new THREE.SphereGeometry(.28,26,20);
+d.atoms.forEach((a,i)=>{const mat=new THREE.MeshStandardMaterial({color:COL[a[3]],metalness:.55,roughness:.2,envMapIntensity:1.5,emissive:COL[a[3]],emissiveIntensity:.16});
+const m=new THREE.Mesh(sGeo,mat);m.position.copy(pos[i]);m.scale.setScalar(a[3]==='H'?.65:1);g.add(m)});
+const bMat=new THREE.MeshStandardMaterial({color:0xb9d7ff,metalness:.75,roughness:.25,envMapIntensity:1.4});
+d.bonds.forEach(([i,j])=>{const A=pos[i],B=pos[j],dir=new THREE.Vector3().subVectors(B,A),len=dir.length();
+const cyl=new THREE.Mesh(new THREE.CylinderGeometry(.055,.055,len-.42,10),bMat);
+cyl.position.copy(A).add(dir.clone().multiplyScalar(.5));cyl.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),dir.clone().normalize());g.add(cyl)});
+const box=new THREE.Box3().setFromObject(g),ctr=new THREE.Vector3();box.getCenter(ctr);g.position.sub(ctr);
+const sz=box.getSize(new THREE.Vector3()).length();g.scale.setScalar(Math.min(1.35,4.1/sz));
+$('molInfo').innerHTML=`<b>${d.name}</b> · <span style="color:var(--gr)">${d.formula}</span><span class="smiles">SMILES: ${d.smiles}</span><div style="color:var(--m);margin-top:4px">${d.role}</div>`;
+}
+document.getElementById('mols').onclick=e=>{const b=e.target.closest('.mol-btn');if(!b)return;document.querySelectorAll('.mol-btn').forEach(x=>x.classList.remove('on'));b.classList.add('on');buildMol(b.dataset.m)};buildMol('caffeine');
+st.addEventListener('pointerdown',e=>{dragging=true;lx=e.clientX;t0=performance.now()});
+addEventListener('pointermove',e=>{if(!dragging)return;const dx=(e.clientX-lx)*.012;curRotY+=dx;vel=dx;lx=e.clientX});
+addEventListener('pointerup',()=>{dragging=false});
+function sz(){const w=st.clientWidth,h=st.clientHeight;ren.setSize(w,h);cam.aspect=w/h;cam.updateProjectionMatrix()}sz();addEventListener('resize',sz);
+const clk=new THREE.Clock();(function loop(){requestAnimationFrame(loop);const t=clk.getElapsedTime();
+if(dragging){root.rotation.y=curRotY}else{if(performance.now()-t0>1800){curRotY=Math.sin(t*.7)*1.4;root.rotation.y=curRotY;root.rotation.x=Math.sin(t*.5)*.22}else{curRotY+=vel;vel*=.92;root.rotation.y=curRotY}}
+root.position.y=Math.sin(t*1.3)*.08;ren.render(scene,cam)})();
+const STEPS=['Углублённо учить химию и информатику','Начать программировать на Python','Попробовать строить молекулы (MolView, RDKit)','Сделать школьный проект с ИИ о свойствах веществ','Выбрать вуз: хемо- или биоинформатика'];
+let done=JSON.parse(localStorage.getItem('chem_steps')||'[]');
+function upd(){$('steps').innerHTML=STEPS.map((s,i)=>`<label class="step"><input type="checkbox" ${done[i]?'checked':''} onchange="tk(${i},this.checked)"><span>${s}</span></label>`).join('');$('pbar').style.width=Math.round(done.filter(Boolean).length/STEPS.length*100)+'%'}
+window.tk=(i,v)=>{done[i]=v;localStorage.setItem('chem_steps',JSON.stringify(done));upd()};upd();
+const bc=$('bgc'),bx=bc.getContext('2d');let bw,bh,ps=[];function rsz(){bw=bc.width=innerWidth;bh=bc.height=innerHeight}rsz();addEventListener('resize',rsz);
+for(let i=0;i<42;i++)ps.push({x:Math.random()*bw,y:Math.random()*bh,r:Math.random()*1.5+.4,vy:-Math.random()*.3-.07,a:Math.random()*.5+.15});
+(function lp(){bx.clearRect(0,0,bw,bh);ps.forEach(p=>{p.y+=p.vy;if(p.y<0){p.y=bh;p.x=Math.random()*bw}bx.beginPath();bx.arc(p.x,p.y,p.r,0,7);bx.fillStyle='rgba(0,229,255,'+p.a+')';bx.fill()});requestAnimationFrame(lp)})();
+addEventListener('scroll',()=>{const d=document.documentElement;$('bar').style.width=(d.scrollTop/(d.scrollHeight-innerHeight)*100)+'%'});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in')}),{threshold:.12});document.querySelectorAll('.reveal').forEach(e=>io.observe(e));
+</script></body></html>
